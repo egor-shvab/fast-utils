@@ -4,8 +4,9 @@ import Observation
 import OSLog
 import SwiftUI
 
-/// Layout and case: fixes text typed in the wrong keyboard layout and toggles UPPER/lower case
-/// in the selection or, with nothing selected, in the word before the caret.
+/// Layout and case: fixes text typed in the wrong keyboard layout, toggles UPPER/lower case
+/// in the selection or, with nothing selected, in the word before the caret, and switches the
+/// keyboard layout by a shortcut of its own (fn⇧ by default).
 public final class TextFeature: Feature {
     public static let id: FeatureID = "text"
 
@@ -43,6 +44,14 @@ public final class TextFeature: Feature {
                 await self?.toggleCase()
                 return .none
             },
+            FeatureAction(
+                id: "text.switchLanguage",
+                title: String(localized: "text.action.switchLanguage"),
+                defaultShortcut: Shortcut(modifiers: [.function, .shift])
+            ) { [weak self] _ in
+                self?.switchLanguage()
+                return .none
+            },
         ]
     }
 
@@ -68,6 +77,11 @@ public final class TextFeature: Feature {
         let outcome = await context.paste.replaceSelectionOrLastWord(CaseToggle.apply)
         report(outcome)
         log.notice("Toggle case: \(String(describing: outcome), privacy: .public)")
+    }
+
+    func switchLanguage() {
+        let switched = InputSourceSwitcher.selectNext()
+        log.notice("Switch language: \(switched ? "done" : "failed", privacy: .public)")
     }
 
     private func report(_ outcome: PasteService.ReplaceOutcome) {

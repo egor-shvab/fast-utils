@@ -11,10 +11,14 @@ final class RecorderState: ObservableObject {
     @Published var liveModifiers: Shortcut.Modifiers = []
     @Published var error: String?
     var monitor: Any?
+    /// Most modifiers held at once since all were last released, and whether a non-modifier
+    /// key was pressed meanwhile: releasing ≥ 2 modifiers without a key records fn⇧-like shortcuts.
+    var peakModifiers: Shortcut.Modifiers = []
+    var pressedKey = false
 }
 
 /// Records a global shortcut for one action.
-/// Click → press a combination. Esc cancels, ⌫ clears. Hot keys are paused while recording
+/// Click → press a combination, or press and release only modifiers (fn⇧). Esc cancels, ⌫ clears. Hot keys are paused while recording
 /// so the combination reaches the recorder instead of running an action.
 /// Lays out the whole row (title on the left, controls on the right, a note under them
 /// across the full width), so a long note does not push the title and controls apart.
@@ -104,6 +108,8 @@ struct ShortcutRecorder: View {
         state.error = nil
         state.isRecording = true
         state.liveModifiers = []
+        state.peakModifiers = []
+        state.pressedKey = false
         hotkeys.beginRecording { [state] in Self.stop(state, hotkeys: nil) }
         state.monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { event in
             handle(event)
@@ -126,9 +132,23 @@ struct ShortcutRecorder: View {
     /// Returns `nil` to swallow the event.
     private func handle(_ event: NSEvent) -> NSEvent? {
         if event.type == .flagsChanged {
-            state.liveModifiers = Shortcut.Modifiers(event.modifierFlags.intersection(.deviceIndependentFlagsMask))
+            let modifiers = Shortcut.Modifiers(modifierOnlyFlags: event.modifierFlags)
+            state.liveModifiers = modifiers
+            if !modifiers.isEmpty {
+                state.peakModifiers.formUnion(modifiers)
+                return event
+            }
+            let peak = state.peakModifiers
+            let pressedKey = state.pressedKey
+            state.peakModifiers = []
+            state.pressedKey = false
+            // A single modifier (⇧ alone) would fire all the time while typing.
+            if !pressedKey, peak.rawValue.nonzeroBitCount >= 2 {
+                assign(Shortcut(modifiers: peak))
+            }
             return event
         }
+        state.pressedKey = true
         let bare = event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty
         if bare && Int(event.keyCode) == kVK_Escape {
             stopRecording()
@@ -143,12 +163,16 @@ struct ShortcutRecorder: View {
             NSSound.beep()
             return nil
         }
+        assign(shortcut)
+        return nil
+    }
+
+    private func assign(_ shortcut: Shortcut) {
         stopRecording()
         if case .blocked(let reason) = hotkeys.check(shortcut, for: id) {
             state.error = String(format: String(localized: "shortcut.recorder.refused"), shortcut.description, reason)
         } else {
             hotkeys.setShortcut(shortcut, for: id)
         }
-        return nil
     }
 }

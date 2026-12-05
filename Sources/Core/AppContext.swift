@@ -31,7 +31,7 @@ public final class AppContext {
         storage: StorageService = StorageService(),
         events: EventBus = EventBus(),
         actions: ActionRegistry = ActionRegistry(),
-        hotkeyRegistrar: any HotkeyRegistrar = CarbonHotkeyRegistrar(),
+        hotkeyRegistrar: any HotkeyRegistrar = SystemHotkeyRegistrar(),
         permissionChecker: any PermissionChecker = SystemPermissionChecker(),
         pasteboard: NSPasteboard = .general,
         keystrokes: any KeystrokeSender = SystemKeystrokeSender()

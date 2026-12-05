@@ -59,4 +59,19 @@ struct ShortcutTests {
         let shortcuts = ShortcutRules.systemShortcuts()
         #expect(shortcuts.allSatisfy { $0.keyCode >= 0 })
     }
+
+    @Test func modifierOnlyShortcut() {
+        let fnShift = Shortcut(modifiers: [.shift, .function])
+        #expect(fnShift.isModifierOnly)
+        #expect(fnShift.description == "fn⇧")
+        #expect(fnShift.menuKeyEquivalent == nil)
+        #expect(!Shortcut(kVK_ANSI_R, [.option, .command]).isModifierOnly)
+    }
+
+    @Test func functionFlagCountsOnlyForModifierOnlyShortcuts() {
+        // Arrow and F-key events carry `.function` without fn being held.
+        let flags: NSEvent.ModifierFlags = [.function, .shift]
+        #expect(Shortcut.Modifiers(flags) == .shift)
+        #expect(Shortcut.Modifiers(modifierOnlyFlags: flags) == [.function, .shift])
+    }
 }

@@ -34,7 +34,7 @@
 /* Shortcuts */
 "shortcut.recorder.press" = "Press shortcut…";
 "shortcut.recorder.none" = "None";
-"shortcut.recorder.help" = "Click and type a shortcut. Esc cancels, ⌫ removes.";
+"shortcut.recorder.help" = "Click and type a shortcut, or press and release modifiers only (e.g. fn⇧). Esc cancels, ⌫ removes.";
 "shortcut.recorder.clear" = "Remove shortcut";
 "shortcut.recorder.reset" = "Restore default";
 "shortcut.recorder.refused" = "%@ can’t be used: %@";
@@ -305,9 +305,10 @@
 
 /* Layout and case */
 "feature.text.title" = "Layout & Case";
-"feature.text.summary" = "Fixes text typed in the wrong keyboard layout and changes case — in the selection or the word before the cursor";
+"feature.text.summary" = "Fixes text typed in the wrong keyboard layout, changes case in the selection or the word before the cursor, and switches the input language with your own shortcut";
 "text.action.fixLayout" = "Fix Keyboard Layout";
 "text.action.toggleCase" = "Toggle Case";
+"text.action.switchLanguage" = "Switch Language";
 "text.hud.nothing" = "No text: select it or put the cursor after a word";
 "text.hud.noPermission" = "Accessibility access is needed to replace text";
 "text.settings.switchLayout" = "Switch keyboard layout after fixing";

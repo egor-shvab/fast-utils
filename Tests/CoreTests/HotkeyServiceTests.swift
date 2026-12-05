@@ -45,6 +45,17 @@ struct HotkeyServiceTests {
         #expect(fake.registered["hk.three"] == nil)
     }
 
+    @Test func modifierOnlyShortcutIsStoredAndCheckedForDuplicates() async {
+        await registry.startEnabledFeatures()
+        let fnShift = Shortcut(modifiers: [.function, .shift])
+
+        #expect(hotkeys.setShortcut(fnShift, for: "hk.three"))
+        #expect(fake.registered["hk.three"] == fnShift)
+        #expect(hotkeys.conflict(for: fnShift, excluding: "hk.one") == "hk.three")
+        let stored = context.settings.scoped("hotkeys").rawValue("hk.three") as? [String: Int]
+        #expect(stored == ["keyCode": Shortcut.modifierOnlyKeyCode, "modifiers": fnShift.modifiers.rawValue])
+    }
+
     @Test func pressingHotkeyRunsAction() async {
         await registry.startEnabledFeatures()
         HotkeyFeature.runs = 0

@@ -34,7 +34,7 @@
 /* Shortcuts */
 "shortcut.recorder.press" = "Нажмите сочетание…";
 "shortcut.recorder.none" = "Не задано";
-"shortcut.recorder.help" = "Нажмите и введите сочетание. Esc — отмена, ⌫ — удалить.";
+"shortcut.recorder.help" = "Нажмите и введите сочетание или нажмите и отпустите только модификаторы (например, fn⇧). Esc — отмена, ⌫ — удалить.";
 "shortcut.recorder.clear" = "Удалить сочетание";
 "shortcut.recorder.reset" = "Вернуть по умолчанию";
 "shortcut.recorder.refused" = "%@ нельзя назначить: %@";
@@ -305,9 +305,10 @@
 
 /* Layout and case */
 "feature.text.title" = "Раскладка и регистр";
-"feature.text.summary" = "Исправляет текст, набранный не в той раскладке, и меняет регистр — в выделении или в слове перед курсором";
+"feature.text.summary" = "Исправляет текст, набранный не в той раскладке, меняет регистр в выделении или в слове перед курсором и переключает язык своим сочетанием";
 "text.action.fixLayout" = "Исправить раскладку";
 "text.action.toggleCase" = "Сменить регистр";
+"text.action.switchLanguage" = "Сменить язык";
 "text.hud.nothing" = "Нет текста: выделите его или поставьте курсор после слова";
 "text.hud.noPermission" = "Нужен «Универсальный доступ», чтобы заменить текст";
 "text.settings.switchLayout" = "Переключать раскладку после исправления";

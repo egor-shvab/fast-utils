@@ -2,7 +2,8 @@ import AppKit
 import Carbon.HIToolbox
 
 /// A key combination bound to a *physical* key (Carbon virtual key code), so it works the
-/// same in any keyboard layout (Russian included).
+/// same in any keyboard layout (Russian included). Or a modifier-only combination (fn⇧):
+/// `keyCode == modifierOnlyKeyCode`, fires when the modifiers are released (see `ModifierHotkeys`).
 public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
     public struct Modifiers: OptionSet, Hashable, Codable, Sendable {
         public let rawValue: Int
@@ -12,6 +13,8 @@ public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
         public static let option = Modifiers(rawValue: 1 << 1)
         public static let shift = Modifiers(rawValue: 1 << 2)
         public static let command = Modifiers(rawValue: 1 << 3)
+        /// fn / 🌐. Only in modifier-only shortcuts: Carbon hot keys do not know it.
+        public static let function = Modifiers(rawValue: 1 << 4)
 
         public init(_ flags: NSEvent.ModifierFlags) {
             var result: Modifiers = []
@@ -20,6 +23,13 @@ public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
             if flags.contains(.shift) { result.insert(.shift) }
             if flags.contains(.command) { result.insert(.command) }
             self = result
+        }
+
+        /// Like `init(_:)`, plus fn. Only for `.flagsChanged` events: key events of arrows and
+        /// F-keys carry `.function` without fn being pressed.
+        public init(modifierOnlyFlags flags: NSEvent.ModifierFlags) {
+            self.init(flags)
+            if flags.contains(.function) { insert(.function) }
         }
 
         public var eventFlags: NSEvent.ModifierFlags {
@@ -49,9 +59,9 @@ public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
             self = result
         }
 
-        /// Standard macOS order: ⌃⌥⇧⌘.
+        /// Standard macOS order: fn⌃⌥⇧⌘.
         public var symbols: String {
-            (contains(.control) ? "⌃" : "") + (contains(.option) ? "⌥" : "")
+            (contains(.function) ? "fn" : "") + (contains(.control) ? "⌃" : "") + (contains(.option) ? "⌥" : "")
                 + (contains(.shift) ? "⇧" : "") + (contains(.command) ? "⌘" : "")
         }
     }
@@ -64,6 +74,16 @@ public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
         self.keyCode = keyCode
         self.modifiers = modifiers
     }
+
+    /// `keyCode` of a modifier-only shortcut.
+    public static let modifierOnlyKeyCode = -1
+
+    /// A modifier-only shortcut such as fn⇧.
+    public init(modifiers: Modifiers) {
+        self.init(Self.modifierOnlyKeyCode, modifiers)
+    }
+
+    public var isModifierOnly: Bool { keyCode == Self.modifierOnlyKeyCode }
 
     /// A shortcut from a key press, or `nil` if it cannot be a global shortcut:
     /// it needs ⌘, ⌃ or ⌥ (⇧ alone is not enough), except for F1–F20.
@@ -79,12 +99,14 @@ public struct Shortcut: Hashable, Codable, Sendable, CustomStringConvertible {
     public var description: String { modifiers.symbols + keyName }
 
     public var keyName: String {
+        if isModifierOnly { return "" }
         if let name = Self.specialKeys[keyCode] ?? Self.functionKeys[keyCode] { return name }
         return Self.character(for: keyCode)?.uppercased() ?? "#\(keyCode)"
     }
 
     /// Value for `NSMenuItem.keyEquivalent` (shown next to menu items).
     public var menuKeyEquivalent: String? {
+        if isModifierOnly { return nil }
         if let fIndex = Self.functionKeyOrder.firstIndex(of: keyCode) {
             return String(Character(UnicodeScalar(NSF1FunctionKey + fIndex)!))
         }
