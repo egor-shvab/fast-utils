@@ -1,6 +1,7 @@
 import Core
 import FeatureClipboard
 import FeatureColor
+import FeatureNotifications
 import FeatureOCR
 import FeatureScreenshot
 import FeatureText
@@ -15,4 +16,5 @@ let featureTypes: [any Feature.Type] = [
     ClipboardFeature.self,
     TextFeature.self,
     ColorFeature.self,
+    NotificationsFeature.self,
 ]

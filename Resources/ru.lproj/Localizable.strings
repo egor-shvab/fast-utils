@@ -360,3 +360,15 @@
 "screenshot.settings.choose" = "Выбрать…";
 "screenshot.settings.showInFinder" = "Показать в Finder";
 "screenshot.settings.footer" = "Протяните рамку или кликните по окну, затем рисуйте внутри области. Края области тянутся за ручки. С ⇧ — квадрат, круг и стрелка под углом 45°. Сохраняется PNG.";
+
+/* Notifications */
+"feature.notifications.title" = "Уведомления";
+"feature.notifications.summary" = "Закрывает уведомления на экране и в открытом Центре уведомлений — касанием трекпада пятью пальцами или сочетанием клавиш";
+"notifications.action.clearAll" = "Закрыть все уведомления";
+"notifications.hud.cleared" = "Уведомления закрыты";
+"notifications.hud.nothing" = "Нет уведомлений, которые можно закрыть";
+"notifications.hud.failed" = "Не удалось закрыть уведомления";
+"notifications.hud.noPermission" = "Нужен «Универсальный доступ» — откройте Системные настройки";
+"notifications.settings.fiveFingerTap" = "Касание трекпада пятью пальцами";
+"notifications.settings.footer" = "Коснитесь трекпада пятью пальцами одновременно и сразу уберите руку. Уведомления в Центре уведомлений закрываются, пока он открыт.";
+"notifications.settings.gesturesUnavailable" = "Жесты трекпада недоступны в этой версии macOS — используйте сочетание клавиш.";

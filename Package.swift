@@ -21,7 +21,7 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "FastUtilsApp",
-            dependencies: ["Core", "FeatureOCR", "FeatureTranslate", "FeatureClipboard", "FeatureText", "FeatureColor", "FeatureScreenshot"]
+            dependencies: ["Core", "FeatureOCR", "FeatureTranslate", "FeatureClipboard", "FeatureText", "FeatureColor", "FeatureScreenshot", "FeatureNotifications"]
         ),
         .target(name: "Core"),
         .target(name: "FeatureOCR", dependencies: ["Core"]),
@@ -30,6 +30,7 @@ let package = Package(
         .target(name: "FeatureText", dependencies: ["Core"]),
         .target(name: "FeatureColor", dependencies: ["Core"]),
         .target(name: "FeatureScreenshot", dependencies: ["Core"]),
+        .target(name: "FeatureNotifications", dependencies: ["Core"]),
 
         .testTarget(name: "CoreTests", dependencies: ["Core"], swiftSettings: testSettings),
         .testTarget(name: "FeatureOCRTests", dependencies: ["FeatureOCR"], swiftSettings: testSettings),
@@ -38,6 +39,7 @@ let package = Package(
         .testTarget(name: "FeatureTextTests", dependencies: ["FeatureText"], swiftSettings: testSettings),
         .testTarget(name: "FeatureColorTests", dependencies: ["FeatureColor"], swiftSettings: testSettings),
         .testTarget(name: "FeatureScreenshotTests", dependencies: ["FeatureScreenshot"], swiftSettings: testSettings),
+        .testTarget(name: "FeatureNotificationsTests", dependencies: ["FeatureNotifications"], swiftSettings: testSettings),
         // Whole-app checks: links between features, localization of every source file.
         .testTarget(name: "AppTests", dependencies: ["FastUtilsApp"], swiftSettings: testSettings),
     ]

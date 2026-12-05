@@ -22,6 +22,8 @@ public final class AppContext {
     public let screenCapture: ScreenCaptureService
     public let areaSelection: AreaSelectionService
     public let colorPicker: ColorPickerService
+    /// Global trackpad gestures (five-finger tap).
+    public let trackpad: TrackpadGestureService
     public let statusIndicator = StatusIndicator()
     public let preferences: AppPreferences
 
@@ -34,7 +36,8 @@ public final class AppContext {
         hotkeyRegistrar: any HotkeyRegistrar = SystemHotkeyRegistrar(),
         permissionChecker: any PermissionChecker = SystemPermissionChecker(),
         pasteboard: NSPasteboard = .general,
-        keystrokes: any KeystrokeSender = SystemKeystrokeSender()
+        keystrokes: any KeystrokeSender = SystemKeystrokeSender(),
+        trackpad: TrackpadGestureService? = nil
     ) {
         self.settings = settings
         self.secrets = secrets
@@ -57,6 +60,7 @@ public final class AppContext {
         self.screenCapture = ScreenCaptureService()
         self.areaSelection = AreaSelectionService(capture: screenCapture)
         self.colorPicker = ColorPickerService(capture: screenCapture)
+        self.trackpad = trackpad ?? TrackpadGestureService()
     }
 
     /// Logger for a category, e.g. `context.logger("ocr")`.
@@ -83,7 +87,8 @@ public final class AppContext {
             hotkeyRegistrar: hotkeys,
             permissionChecker: permissions,
             pasteboard: pasteboard ?? NSPasteboard(name: NSPasteboard.Name(suite)),
-            keystrokes: keystrokes
+            keystrokes: keystrokes,
+            trackpad: TrackpadGestureService(usesDevices: false)
         )
         context.paste.focusDelay = .zero
         context.paste.restoreDelay = .zero

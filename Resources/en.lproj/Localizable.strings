@@ -360,3 +360,15 @@
 "screenshot.settings.choose" = "Choose…";
 "screenshot.settings.showInFinder" = "Show in Finder";
 "screenshot.settings.footer" = "Drag a frame or click a window, then draw inside the area. Drag the handles to resize it. With ⇧: square, circle and 45° arrows. Saved as PNG.";
+
+/* Notifications */
+"feature.notifications.title" = "Notifications";
+"feature.notifications.summary" = "Closes the notifications on screen and in an open Notification Center — by a five-finger tap on the trackpad or a shortcut";
+"notifications.action.clearAll" = "Close All Notifications";
+"notifications.hud.cleared" = "Notifications closed";
+"notifications.hud.nothing" = "No notifications to close";
+"notifications.hud.failed" = "Could not close notifications";
+"notifications.hud.noPermission" = "Accessibility access is needed — open System Settings";
+"notifications.settings.fiveFingerTap" = "Five-finger tap on the trackpad";
+"notifications.settings.footer" = "Touch the trackpad with five fingers at once and lift them right away. Notifications inside Notification Center are closed while it is open.";
+"notifications.settings.gesturesUnavailable" = "Trackpad gestures are not available on this macOS version — use the shortcut.";
